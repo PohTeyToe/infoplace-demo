@@ -1,0 +1,11 @@
+{
+  "name": "draw-day-ticked-and-tied",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test --test-concurrency=4 test/*.test.js",
+    "start": "python3 -m http.server 8080",
+    "save-copy": "node tools/save-copy.js",
+    "set-address": "node tools/set-address.js"
+  }
+}

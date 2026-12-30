@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw day, ticked and tied</title>
+<meta name="description" content="Write a draw-day post with live numbers in it. Each ticked number is read from the Government of Canada’s public Express Entry feed.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draw day, ticked and tied">
+<meta property="og:description" content="Write a draw post with live numbers in it. A ticked number always equals the government’s feed, and moves when you pick another draw.">
+<meta property="og:url" content="https://infoplace-demo.vercel.app/">
+<meta property="og:image" content="https://infoplace-demo.vercel.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A draw post on a phone, with threads running from its ticked numbers to their rows in the feed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9edfb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232346d8'/%3E%3Cpath d='M8 17l6 6L25 9' fill='none' stroke='%23ffe14d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="notice">An independent sample. Not any firm’s own page.</p>
+<main class="stage" id="stage">
+  <svg class="threads" id="threads" aria-hidden="true"></svg>
+  <div class="pill" id="pill" aria-hidden="true"></div>
+
+  <section class="intro">
+    <h1>Draw day, ticked and tied.</h1>
+    <p class="say" id="say" role="status">A ticked number is the government’s own. Tap another draw and they all change.</p>
+    <div class="acts">
+      <button class="btn main" id="go" type="button">Paste your own post</button>
+      <button class="btn" id="pause" type="button">Pause</button>
+    </div>
+  </section>
+
+  <section class="feed" aria-label="The government's draw feed">
+    <div class="kinds" id="kinds" role="group" aria-label="Kind of draw"></div>
+    <div class="ledger">
+      <div class="news" id="news" role="status" hidden></div>
+      <div class="scroll" id="scroll">
+        <table>
+          <thead><tr><th scope="col">Draw</th><th scope="col">Date</th><th scope="col">Invitations</th><th scope="col">Lowest score</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="source"><span id="source" role="status">Reading the feed</span> <button type="button" class="link" id="retry" hidden>Try again</button></p>
+    </div>
+    <div class="under">
+      <ol class="tape" id="tape" aria-label="Worked out from the rows above"></ol>
+      <ul class="key">
+        <li><i class="k-tick"></i><span id="tied">Tied to the feed</span></li>
+        <li class="only-mine"><i class="k-grey"></i>Typed by hand</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="phone" aria-label="The post">
+    <div class="screen">
+      <div class="who"><span class="face" aria-hidden="true"></span><b>Your page</b><button type="button" id="undo" disabled>Undo</button></div>
+      <div class="sheet" id="sheet">
+        <div class="post" id="post" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your post" spellcheck="true" data-hint="Write here too, in your own words." data-empty="Paste or write your post here."></div>
+        <div class="marks" id="marks" aria-hidden="true"></div>
+      </div>
+      <div class="ask" id="ask" role="status" hidden></div>
+      <div class="tray" id="tray" role="group" aria-label="Pieces to drop into the post"></div>
+      <small class="call">Numbers only. What they mean is your call.</small>
+      <canvas id="pic" role="img" width="680" height="850"></canvas>
+      <div class="bar">
+        <button type="button" id="copy">Copy post</button>
+        <button type="button" id="save">Save picture</button>
+      </div>
+    </div>
+  </section>
+  <div class="caret" id="caret" aria-hidden="true" hidden></div>
+  <div class="note" id="note" role="group" tabindex="-1" hidden></div>
+</main>
+
+<section class="trip">
+  <h2>No post handy? Borrow one.</h2>
+  <p>Tie its numbers, move it to another draw, then try to make a tick lie.</p>
+  <div class="slips" id="slips"></div>
+</section>
+
+<footer>
+  <p>An independent sample by <a href="https://github.com/PohTeyToe">Abdallah Safi</a>, using the Government of Canada’s public numbers. A tick means that one number is the feed’s. It says nothing about the words around it. No AI, and your post never leaves this browser.</p>
+</footer>
+
+<script src="data/saved-copy.js"></script>
+<script src="js/feed.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/picture.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
